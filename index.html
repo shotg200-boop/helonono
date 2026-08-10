@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مركز الشحن الرسمي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style> /* ===== تجاوب الشاشات والصور ===== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.content-box, 
+.packages-grid, 
+.special-offers-grid {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .packages-grid, .special-offers-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  
+  .package-card, .offer-card {
+    width: 90% !important;
+  }
+}
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f5f5f7;
+      direction: rtl;
+      padding-bottom: 110px;
+    }
+
+    /* الهيدر العلوي */
+    .shop-header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid #e2e2e2;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .garena-logo-box {
+      background: #111111;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .header-title-text {
+      font-size: 13px;
+      font-weight: bold;
+      color: #222;
+      line-height: 1.2;
+      border-right: 1px solid #ccc;
+      padding-right: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-icon {
+      width: 32px;
+      height: 32px;
+      background-color: #e0e0e0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #757575;
+      font-size: 18px;
+    }
+
+    .region-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #d0d0d0;
+      background: #ffffff;
+      font-size: 12px;
+      color: #353434;
+      outline: none;
+    }
+
+    /* البانر الرئيسي */
+    .main-banner-container {
+      width: 100%;
+      background: linear-gradient(135deg, #111111 0%, #1f1e1e 50%, #080808 100%);
+      color: #ffffff;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    }
+
+    .banner-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffcc00;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+      margin-bottom: 6px;
+    }
+
+    .banner-subtitle {
+      font-size: 14px;
+      color: #ffffff;
+      opacity: 0.9;
+    }
+
+    /* الحاوية العامة */
+    .content-box {
+      background: #ffffff;
+      margin: 12px auto;
+      padding: 16px;
+      border-radius: 12px;
+      max-width: 500px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      color: #111;
+    }
+
+    /* قائمة الألعاب */
+    .games-list {
+      display: flex;
+      gap: 20px;
+      justify-content: flex-start;
+      padding-bottom: 5px;
+    }
+
+    .game-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      text-decoration: none;
+      width: 80px;
+    }
+
+    .game-img-wrapper {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      border: 2px solid transparent;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-item.active .game-img-wrapper {
+      border-color: #ff0000;
+    }
+
+    .game-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .game-name {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+    }
+
+    .game-item.active .game-name {
+      color: #e62117;
+    }
+
+    /* قسم إدخال ID */
+    .step-title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .step-number {
+      background: #e62117;
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .id-label {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .id-input-container {
+      display: flex;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    .id-input-container input {
+      flex: 1;
+      padding: 12px 14px;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      direction: rtl;
+    }
+
+    .btn-submit-id {
+      background: #e62117;
+      color: #ffffff;
+      border: none;
+      padding: 0 18px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .player-name-result {
+      margin-top: 10px;
+      padding: 8px;
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* شبكة اختيار كمية الجواهر */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .package-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: #fafafa;
+      transition: all 0.2s ease;
+    }
+
+    .package-card:hover, .package-card.selected {
+      border-color: #e2dede;
+      background-color: #eeecec;
+      box-shadow: 0 0 0 1px #ebe9e9;
+    }
+
+    .package-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .package-amount {
+      font-size: 15px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .package-bonus {
+      font-size: 11px;
+      color: #ebe1e1;
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    /* طرق الدفع */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .payment-card {
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #fdfdfd;
+    }
+
+    .payment-card.selected {
+      border-color: #eee9e8;
+      background: #fff8f8;
+      color: #e62117;
+    }
+
+    /* الشريط السفلي الثابت */
+    .fixed-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e5e5e5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      z-index: 1000;
+    }
+
+    .summary-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .diamonds-text {
+      font-size: 14px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .total-price-text {
+      font-size: 12px;
+      color: #777;
+    }
+
+    .btn-checkout {
+      background: #e62117;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* --- شاشة التحميل (دائرة خضراء تدور) --- */
+    #loadingOverlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #e0e0e0;
+      border-top: 6px solid #2ea44f;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* --- شاشة نجاح الدفع (المطابقة للصورة) --- */
+    #successOverlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      z-index: 10000;
+      overflow-y: auto;
+      padding: 20px 16px;
+    }
+
+    .success-box {
+      max-width: 400px;
+      margin: 20px auto;
+      text-align: center;
+    }
+
+    .check-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 4px solid #2ea44f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      color: #2ea44f;
+      font-size: 40px;
+      font-weight: bold;
+    }
+
+    .success-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .transaction-id {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .receipt-details {
+      border-top: 1px dashed #e0e0e0;
+      padding-top: 12px;
+      text-align: right;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .receipt-row.bold {
+      font-weight: bold;
+      color: #111;
+    }
+
+    .btn-return-home {
+      width: 100%;
+      background-color: #e62117;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة التحميل -->
+  <div id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- شاشة الدفع مكتمل -->
+  <div id="successOverlay">
+    <div class="success-box">
+      <div class="check-circle">✓</div>
+      <div class="success-title">الدفع مكتمل!</div>
+      <div class="transaction-id">رقم تعريف العملية<br/><strong id="receiptTxId">2710577931129799783</strong></div>
+
+      <div class="receipt-details">
+        <div class="receipt-row bold">
+          <span>المجموع</span>
+          <span id="receiptTotalDiamonds">💎 583</span>
+        </div>
+        <div class="receipt-row" style="font-size: 12px; color: #777;">
+          <span>السعر الأصلي<br/>+ مكافأة عام</span>
+          <span id="receiptBreakdown">530 💎<br/>53 💎</span>
+        </div>
+        <div class="receipt-row">
+          <span>السعر</span>
+          <span id="receiptPrice">5 US$</span>
+        </div>
+        <div class="receipt-row">
+          <span>اللعبة</span>
+          <span>Free Fire</span>
+        </div>
+        <div class="receipt-row">
+          <span>طرق الدفع</span>
+          <span id="receiptMethod">قسيمة غارينا</span>
+        </div>
+        <div class="receipt-row">
+          <span>رقم العملية</span>
+          <span id="receiptDateTime">2026/8/9 - 10:33 م</span>
+        </div>
+      </div>
+
+      <button class="btn-return-home" onclick="closeSuccess()">العودة الى الصفحة الرئيسية</button>
+    </div>
+  </div>
+
+  <!-- الصفحة الرئيسية -->
+  <header class="shop-header">
+    <div class="header-left">
+      <div class="user-icon">👤</div>
+      <select class="region-select">
+        <option>📍 الشرق الأوسط | العربية</option>
+      </select>
+    </div>
+    <div class="header-right">
+      <div class="header-title-text">
+        مركز الشحن<br/>الرسمي
+      </div>
+      <div class="garena-logo-box">GARENA</div>
+    </div>
+  </header>
+
+  <!-- بانر مصمم بالكامل بالـ CSS -->
+  <div class="main-banner-container">
+<img src="c:\Users\ali\Pictures\Screenshots\Screenshot 2026-08-09 200439.png" alt="OFFICIAL GARENA TOP UP CENTER"></div>
+    <div class="banner-subtitle">احصل على بونص إضافي 100% على جميع باقات الجواهر</div>
+  </div>
+
+  <div class="content-box">
+    <div class="section-title">اختيار اللعبة</div>
+    <div class="games-list">
+      <div class="game-item active">
+        <div class="game-img-wrapper">
+          <img src="c:\Users\ali\Pictures\Screenshots\Screenshot 2026-08-08 223650.png" alt="Free Fire" onerror="this.outerHTML='<span style=\'color:#ffcc00; font-weight:bold;\'>FF</span>'"/>
+        </div>
+        <span class="game-name">Free Fire</span>
+      </div>
+    
+        </div
+
+
+  <div class="content-box">
+    <div class="step-title-wrapper">
+      <div class="step-number">1</div>
+      <div class="section-title" style="margin:0;">تسجيل الدخول</div>
+    </div>
+    <label class="id-label">معرّف اللاعب (Player ID)</label>
+    <div class="id-input-container">
+      <input id="playerIdInput" placeholder="يرجى إدخال معرف اللاعب" type="text"/>
+      <button class="btn-submit-id" type="button" onclick="loginPlayer()">تسجيل الدخول</button>
+    </div>
+    <div id="playerNameResult" class="player-name-result"></div>
+  </div>
+
+  <div class="content-box">
+    <div class="step-title-wrapper">
+      <div class="step-number">2</div>
+      <div class="section-title" style="margin:0;">كمية الشحن</div>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card" onclick="selectPackage(100, 10, '1.00')">
+        <div class="package-info">
+          <span class="package-amount">100 💎</span>
+          <span class="package-bonus"></span>
+        </div>
+      </div>
+      <div class="package-card" onclick="selectPackage(210, 21, '2.00')">
+        <div class="package-info">
+          <span class="package-amount">210 💎</span>
+          <span class="package-bonus"></span>
+        </div>
+      </div>
+      <div class="package-card selected" onclick="selectPackage(530, 53, '5.00')">
+        <div class="package-info">
+          <span class="package-amount">530 💎</span>
+          <span class="package-bonus"></span>
+        </div>
+      </div>
+      <div class="package-card" onclick="selectPackage(1080, 108, '10.00')">
+        <div class="package-info">
+          <span class="package-amount">1080 💎</span>
+          <span class="package-bonus"></span>
+        </div>
+      </div>
+      <div class="package-card" style="grid-column: span 2;" onclick="selectPackage(2200, 220, '20.00')">
+        <div class="package-info">
+          <span class="package-amount">2200 💎</span>
+          <span class="package-bonus"></span>
+        </div>
+      </div>
+    </div>
+   <!-- ================= بداية كود العروض الخاصة ================= -->
+<style>
+  .special-offers-header {
+    text-align: right;
+    margin: 22px 0 12px 0;
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    clear: both;
+  }
+
+  .special-offers-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    width: 100%;
+  }
+
+  .offer-card {
+    border: 1px solid #dcdcdc;
+    border-radius: 12px;
+    padding: 10px;
+    background: #ffffff;
+    position: relative;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .offer-card.full-width {
+    grid-column: span 2;
+    width: 60%;
+    margin: 0 auto;
+  }
+
+  .badge-hot {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: #e62117;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 4px;
+    z-index: 2;
+  }
+
+  .offer-img-box {
+    width: 100%;
+    height: 85px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .offer-img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .offer-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .info-icon {
+    color: #e62117;
+    font-style: normal;
+    font-size: 12px;
+  }
+</style>
+
+<!-- عنوان القسم -->
+<div class="special-offers-header">العروض الخاصة</div>
+
+<!-- ================= بداية كود العروض الخاصة ================= -->
+<!-- ================= بداية كود العروض الخاصة ================= -->
+<div class="special-offers-header">العروض الخاصة</div>
+
+<div class="special-offers-grid">
+  <!-- العضوية الأسبوعية -->
+  <div class="package-card offer-card" onclick="selectPackage('Weekly Membership ', 1, 2)">
+    <div class="offer-img-box">
+      <img src="c:\Users\ali\Pictures\Screenshots\Screenshot 2026-08-09 032500.png" alt="العضوية الأسبوعية" />
+    </div>
+    <div class="offer-title">العضوية الأسبوعية <i class="info-icon">ⓘ</i></div>
+  </div>
+
+  <!-- العضوية الشهرية -->
+  <div class="package-card offer-card" onclick="selectPackage('Monthly Membership ', 1, 10)">
+    <div class="offer-img-box">
+      <img src="c:\Users\ali\Pictures\Screenshots\Screenshot 2026-08-09 032516.png" alt="العضوية الشهرية" />
+    </div>
+    <div class="offer-title">العضوية الشهرية <i class="info-icon">ⓘ</i></div>
+  </div>
+
+  <!-- تصريح بوياه باس -->
+  <div class="package-card offer-card full-width" onclick="selectPackage('BOOYAH Pass ', 1, 4)">
+    <div class="offer-img-box">
+      <img src="c:\Users\ali\Pictures\Screenshots\Screenshot 2026-08-09 024427.png" alt="تصريح بوياه باس" />
+    </div>
+    <div class="offer-title">تصريح بوياه باس <i class="info-icon">ⓘ</i></div>
+  </div>
+</div>
+<!-- ================= نهاية كود العروض الخاصة ================= -->
+<!-- ================= نهاية كود العروض الخاصة ================= -->
+ 
+  <div class="content-box">
+    <div class="step-title-wrapper">
+      <div class="step-number">3</div>
+      <div class="section-title" style="margin:0;">طريقة الدفع</div>
+    </div>
+    <div class="payment-grid">
+      <div class="payment-card selected" onclick="selectPayment(this, 'بطاقة ائتمان / Visa')">بطاقة ائتمان / Visa</div>
+      <div class="payment-card" onclick="selectPayment(this, 'رصيد الهاتف')">رصيد الهاتف</div>
+      <div class="payment-card" onclick="selectPayment(this, 'PayPal')">PayPal</div>
+    </div>
+  </div>
+
+  <div class="fixed-bottom-bar">
+    <button class="btn-checkout" type="button" onclick="startCheckout()">شراء الآن 🛡️</button>
+    <div class="summary-info">
+      <span class="diamonds-text" id="summaryDiamonds">💎 530 + 53</span>
+      <span class="total-price-text">المجموع: <strong id="summaryPrice">5 US$</strong></span>
+    </div>
+  </div>
+
+  <script>
+    let selectedMain = 530;
+    let selectedBonus = 53;
+    let selectedPriceStr = "5 US$";
+    let selectedPaymentMethod = "قسيمة غارينا";
+
+    
+function selectPackage(amount, bonus, price) {
+  selectedMain = amount;
+  selectedBonus = bonus;
+  selectedPriceStr = price + " US$";
+
+  // تفعيل تحديد الكرت المختار
+  document.querySelectorAll('.package-card').forEach(card => card.classList.remove('selected'));
+  if (event && event.currentTarget) {
+    event.currentTarget.classList.add('selected');
+  }
+
+  // ضبط النص في الفاتورة (سواء كان عرض أو جواهر)
+  let text = (typeof amount === 'string') ? amount : `💎 ${amount} + ${bonus}`;
+
+  document.getElementById('summaryDiamonds').innerText = text;
+  document.getElementById('summaryPrice').innerText = selectedPriceStr;
+}
+  
+
+
+    function loginPlayer() {
+      const input = document.getElementById('playerIdInput').value.trim();
+      const resultDiv = document.getElementById('playerNameResult');
+
+      if (input === "") {
+        alert("يرجى إدخال معرف اللاعب أولاً!");
+        return;
+      }
+
+      const randomNames = ["ريفايفر", "مصطفىFF", "Gamer_Oman", "عسكري", "عنكوش"];
+      const selectedName = randomNames[Math.floor(Math.random() * randomNames.length)];
+
+      resultDiv.innerText = `اسم الحساب: ${selectedName} (ID: ${input})`;
+      resultDiv.style.display = "block";
+    }
+
+    function selectPayment(element, methodName) {
+      document.querySelectorAll('.payment-card').forEach(card => card.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedPaymentMethod = methodName;
+    }
+
+    function startCheckout() {
+      document.getElementById('loadingOverlay').style.display = 'flex';
+
+      setTimeout(() => {
+        document.getElementById('loadingOverlay').style.display = 'none';
+        
+        const total = selectedMain + selectedBonus;
+        document.getElementById('receiptTotalDiamonds').innerText = `💎 ${total}`;
+        document.getElementById('receiptBreakdown').innerHTML = `${selectedMain} 💎<br/>${selectedBonus} 💎`;
+        document.getElementById('receiptPrice').innerText = selectedPriceStr;
+        document.getElementById('receiptMethod').innerText = selectedPaymentMethod;
+
+        document.getElementById('receiptTxId').innerText = Math.floor(100000000000000000 + Math.random() * 900000000000000000);
+
+        const now = new Date();
+        document.getElementById('receiptDateTime').innerText = now.toLocaleDateString('ar-EG') + " - " + now.toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'});
+
+        document.getElementById('successOverlay').style.display = 'block';
+      }, 3000);
+    }
+
+    function closeSuccess() {
+      document.getElementById('successOverlay').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
